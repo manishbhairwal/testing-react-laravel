@@ -79,9 +79,9 @@ const ProductDetails = () => {
                         <div className='flex xs:justify-start xs:items-start xs:p-4 md:p-8 md:mx-4 md:justify-between md:items-start border-2 xs:flex-col md:flex-row '>
                             <div className='md:w-2/3 xs:w-full relative md:border-r-1 md:pr-2 '>
                                 {/* Button to add/remove from wishlist */}
-                                <button onClick={() => toggleItemWishList(product._id)} className='z-20 absolute top-0 right-2 md:right-4 w-4 h-4'>
+                                <button onClick={() => toggleItemWishList(product.id)} className='z-20 absolute top-0 right-2 md:right-4 w-4 h-4'>
                                     {
-                                        list.includes(product._id) ? "❤️" : "🤍"
+                                        list.includes(product.id) ? "❤️" : "🤍"
                                     }
                                 </button>
                                 {/* Product image */}
@@ -132,8 +132,8 @@ const ProductDetails = () => {
                                     {/* Add to cart button */}
                                     <button
                                         className='xs:w-full sm:w-1/2 md:w-2/3 lg:w-1/2 py-2 mt-1 border-2 border-black hover:text-white hover:bg-black text-sm uppercase tracking-wider'
-                                        onClick={() => toggleItemCart(product._id)}
-                                    >{cartList.includes(product._id) ? 'Remove from ' : "Add to "} Cart</button>
+                                        onClick={() => toggleItemCart(product.id)}
+                                    >{cartList.includes(product.id) ? 'Remove from ' : "Add to "} Cart</button>
                                     {/* Buy now button */}
                                     <button
                                         className='xs:w-full sm:w-1/2 md:w-2/3 lg:w-1/2 py-2 mt-1 border-2 border-black hover:text-white hover:bg-black text-sm uppercase tracking-wider'

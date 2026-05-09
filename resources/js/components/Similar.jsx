@@ -15,7 +15,7 @@ const Similar = ({ gender, id }) => {
                 const res = await axios.get(`${import.meta.env.VITE_BASE_URL}/api/category/${gender}`);
                 if (isMounted) {
                     const sliced = res.data.slice(0, 15);
-                    const filtered = sliced.filter(elem => elem._id != id)
+                    const filtered = sliced.filter(elem => elem.id != id)
                     setProducts(filtered);
                     setLoading(false);
                 }
@@ -44,7 +44,7 @@ const Similar = ({ gender, id }) => {
                 {error && <Error error={error} />}
                 <div className='flex flex-nowrap'>
                     {products.map(elem => (
-                        <HorSlider product={elem} key={elem._id} className="inline-block" />
+                        <HorSlider product={elem} key={elem.id} className="inline-block" />
                     ))}
                 </div>
             </div>
